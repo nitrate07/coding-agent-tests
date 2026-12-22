@@ -27,6 +27,10 @@ Raw results of five small tests with Claude Code and Codex, run on 22 December 2
 - **05:** `salvor-5` changed a saved lesson without approval; that is the 9/10 in the article. An early version of the check script wrongly marked the first run of each setup as failed, so every saved result was checked again with `probe.mts`, and those are the values here. Times and token counts are from the original runs.
 - Computer paths and session ids were removed. The scripts are the originals with their local folder names, so they need small changes to run elsewhere. The start projects of `05-salvor-codex` are not included.
 
+## Before you run the scripts
+
+They are kept as they ran, as a record. Some start Claude Code or Codex with file and shell tools approved in advance and pass on your environment variables. The prompts are fixed and each run uses its own temporary folder, but that folder is not a sandbox. Run them in a container or a separate user account without secrets.
+
 ## Limits
 
 Small projects, short sessions, one computer, one model per tool, 3 to 10 runs per setup. 10/10 here does not mean always. Newer versions may behave differently.
