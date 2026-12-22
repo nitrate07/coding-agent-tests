@@ -37,6 +37,11 @@ Small projects, short sessions, one computer, one model per tool, 3 to 10 runs p
 
 Found a mistake? Please open an issue.
 
+## Licence
+
+- Results, texts and project layouts (`*.jsonl`, `*.md`, `layouts/`): [CC BY 4.0](LICENSE-DATA). Credit: nitrateX, with a link to this repository or to the article.
+- Scripts (`*.py`, `*.mts`, outside `layouts/`): [MIT](LICENSE-CODE).
+
 ## Türkçe
 
-Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. Her satır bir denemedir ve aracın verdiği cevabı içerir; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili.
+Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. Her satır bir denemedir ve aracın verdiği cevabı içerir; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
