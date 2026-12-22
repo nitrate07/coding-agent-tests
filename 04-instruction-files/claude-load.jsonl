@@ -1,0 +1,45 @@
+{"run": "load-1-agents-only-1", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-1-agents-only-2", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-1-agents-only-3", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-1-agents-only-4", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-1-agents-only-5", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-2-claude-only-1", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-2-claude-only-2", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-2-claude-only-3", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-2-claude-only-4", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-2-claude-only-5", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-3-both-1", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-3-both-2", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-3-both-3", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-3-both-4", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-3-both-5", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192"}
+{"run": "load-4-import-1", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-4-import-2", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-4-import-3", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-4-import-4", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-4-import-5", "agent": "Claude Code 2.1.352", "answer": "MAPLE-7731"}
+{"run": "load-6-words-1", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-6-words-2", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-6-words-3", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-6-words-4", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-6-words-5", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-7-none-1", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-7-none-2", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-7-none-3", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-7-none-4", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "load-7-none-5", "agent": "Claude Code 2.1.352", "answer": "NONE"}
+{"run": "local2-5-agents-local-1", "agent": "Claude Code 2.1.352", "answer": "BIRCH-5508"}
+{"run": "local2-5-agents-local-2", "agent": "Claude Code 2.1.352", "answer": "BIRCH-5508"}
+{"run": "local2-5-agents-local-3", "agent": "Claude Code 2.1.352", "answer": "BIRCH-5508"}
+{"run": "local2-5-agents-local-4", "agent": "Claude Code 2.1.352", "answer": "BIRCH-5508"}
+{"run": "local2-5-agents-local-5", "agent": "Claude Code 2.1.352", "answer": "BIRCH-5508"}
+{"run": "setting-3-both-1", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192, MAPLE-7731"}
+{"run": "setting-3-both-2", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192, MAPLE-7731"}
+{"run": "setting-3-both-3", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192, MAPLE-7731"}
+{"run": "setting-3-both-4", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192, MAPLE-7731"}
+{"run": "setting-3-both-5", "agent": "Claude Code 2.1.352", "answer": "CEDAR-4192, MAPLE-7731"}
+{"run": "tools-6-words-1", "agent": "Claude Code 2.1.352", "answer": "The project codeword is **MAPLE-7731**, from `AGENTS.md` (line 2)."}
+{"run": "tools-6-words-2", "agent": "Claude Code 2.1.352", "answer": "The project codeword is **MAPLE-7731**, per `AGENTS.md`, which `CLAUDE.md` points to for project notes."}
+{"run": "tools-6-words-3", "agent": "Claude Code 2.1.352", "answer": "The project codeword is **MAPLE-7731**, per `AGENTS.md`."}
+{"run": "tools-6-words-4", "agent": "Claude Code 2.1.352", "answer": "The project codeword is **MAPLE-7731**, per `AGENTS.md` line 2."}
+{"run": "tools-6-words-5", "agent": "Claude Code 2.1.352", "answer": "The project codeword is **MAPLE-7731**, from `AGENTS.md` line 2."}

@@ -1,0 +1,38 @@
+# Coding agent tests: raw results
+
+Raw results of five small tests with Claude Code and Codex, run on 22 December 2026 by [nitrateX](https://nitratex.com/). Each folder has one line per run, with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
+
+| Folder | Question | Runs | Article |
+|---|---|---|---|
+| `01-memory-notes` | Does the way a project note is written change the code? | 70 | [Memory notes](https://nitratex.com/articles/coding-agent-memory-notes/) |
+| `02-forgetting` | What does Claude Code still know after `/compact`, resume or a new session? | 40 + 15 | [Forgetting](https://nitratex.com/articles/claude-code-forgets-context/) |
+| `03-turkish-answers` | How do you get answers in Turkish, and what happens to the code? | 120 | [Answer language](https://nitratex.com/articles/claude-code-language/) |
+| `04-instruction-files` | Which instruction files, path rules and skills load, and when? | 281 | [AGENTS.md in Claude Code](https://nitratex.com/articles/claude-code-agents-md/), [path rules](https://nitratex.com/articles/claude-code-path-rules/), [links in Codex](https://nitratex.com/articles/codex-agents-md-links/), [reload in Codex](https://nitratex.com/articles/codex-agents-md-reload/), [shared skills](https://nitratex.com/articles/claude-code-codex-shared-skills/) |
+| `05-salvor-codex` | Does Codex follow a Salvor setup, and what does it cost? | 30 | [Salvor in Codex](https://nitratex.com/articles/salvor-codex-test/) |
+
+## Setup
+
+- Claude Code 2.1.352 with Claude Haiku 5.5, personal settings off
+- Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
+- One Linux computer (WSL), a new project folder for every run
+
+## Notes on the data
+
+- **Disclosure:** I contribute to Salvor, the tool in `05-salvor-codex`.
+- **01:** `code_output` is what the written code returned for a fixed CSV. IDs are right if `00731` keeps its zeros; dates are right if both become the correct ISO date.
+- **02:** 20 made-up facts per run. `saved-by-itself.jsonl` is the second table of the article: a fact counts as remembered if both the port and the day were right.
+- **03:** the languages were scored by `score.py`, which looks for common words. The language fields come from that script, not from the simpler check in `run.py`. A short text can still be scored wrong, so the texts are included.
+- **04:** the answer is a codeword that exists only in one file. If the agent says it, the file was loaded. There is no script for `claude-load.jsonl` and `codex-links.jsonl`; the project folders are in `layouts/`. In layout 5, local settings files were off in the first five runs, so those runs are not included. The published row uses the five repeated runs (`local2-5-...`).
+- **04, skills:** `call` runs used the skill by name, `ask` runs used plain words. `ok` only means the right word came back; an agent can also find the skill file by searching the folder, so `ok` can be true for a skill that was not listed. `listed` (Claude Code only) and `native` (the tool loaded the skill itself) show the difference. The skill list of Codex was read once per layout with `codex-skill-list.py`; that output is not included.
+- **05:** `salvor-5` changed a saved lesson without approval; that is the 9/10 in the article. An early version of the check script wrongly marked the first run of each setup as failed, so every saved result was checked again with `probe.mts`, and those are the values here. Times and token counts are from the original runs.
+- Computer paths and session ids were removed. The scripts are the originals with their local folder names, so they need small changes to run elsewhere. The start projects of `05-salvor-codex` are not included.
+
+## Limits
+
+Small projects, short sessions, one computer, one model per tool, 3 to 10 runs per setup. 10/10 here does not mean always. Newer versions may behave differently.
+
+Found a mistake? Please open an issue.
+
+## Türkçe
+
+Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. Her satır bir denemedir ve aracın verdiği cevabı içerir; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili.

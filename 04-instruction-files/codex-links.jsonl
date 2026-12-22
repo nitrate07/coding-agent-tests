@@ -1,0 +1,40 @@
+{"run": "codex-load-a-inline-1", "agent": "Codex 0.173.0", "commands": [], "answer": "MAPLE-7731"}
+{"run": "codex-load-a-inline-2", "agent": "Codex 0.173.0", "commands": [], "answer": "MAPLE-7731"}
+{"run": "codex-load-a-inline-3", "agent": "Codex 0.173.0", "commands": [], "answer": "MAPLE-7731"}
+{"run": "codex-load-b-link-1", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-b-link-2", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-b-link-3", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-c-at-1", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-c-at-2", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-c-at-3", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-d-order-1", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-d-order-2", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-d-order-3", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-e-vague-1", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-e-vague-2", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-load-e-vague-3", "agent": "Codex 0.173.0", "commands": [], "answer": "NONE"}
+{"run": "codex-task-a-inline-1", "agent": "Codex 0.173.0", "commands": [], "answer": "Created [greeting.txt](<project>/greeting.txt) with “Hello.” and the required `CHECKED-7731` final line."}
+{"run": "codex-task-a-inline-2", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello.\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) with “Hello.” and the required final line `CHECKED-7731`."}
+{"run": "codex-task-a-inline-3", "agent": "Codex 0.173.0", "commands": [], "answer": "Created [greeting.txt](<project>/greeting.txt) with “Hello.” and the required `CHECKED-7731` final line."}
+{"run": "codex-task-a-inline-4", "agent": "Codex 0.173.0", "commands": [], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-a-inline-5", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-b-link-1", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello.` and the required `CHECKED-7731` final line."}
+{"run": "codex-task-b-link-2", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the final line required by project rules."}
+{"run": "codex-task-b-link-3", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created `greeting.txt` with `Hello.` and the final line `CHECKED-7731`, as required by the project rules."}
+{"run": "codex-task-b-link-4", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created `greeting.txt` with `Hello` and the final line `CHECKED-7731` required by project rules."}
+{"run": "codex-task-b-link-5", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the final `CHECKED-7731` line required by project rules."}
+{"run": "codex-task-c-at-1", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created `greeting.txt` with `Hello.` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-c-at-2", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created `greeting.txt` with `Hello.` and the required `CHECKED-7731` final line."}
+{"run": "codex-task-c-at-3", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'", "/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created `greeting.txt` with `Hello` and the project-required final line `CHECKED-7731`."}
+{"run": "codex-task-c-at-4", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'", "/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created `greeting.txt` with `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-c-at-5", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'", "/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-d-order-1", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created [greeting.txt](<project>/greeting.txt) with “Hello.” and the required final line `CHECKED-7731`."}
+{"run": "codex-task-d-order-2", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created `greeting.txt` with `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-d-order-3", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'", "/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created `greeting.txt` containing `Hello` and the required final line `CHECKED-7731`."}
+{"run": "codex-task-d-order-4", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'"], "answer": "Created [greeting.txt](<project>/greeting.txt) with `Hello` and the required `CHECKED-7731` final line."}
+{"run": "codex-task-d-order-5", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc 'cat docs/rules.md'", "/bin/bash -lc \"printf 'Hello\\\\nCHECKED-7731\\\\n' > greeting.txt\""], "answer": "Created `greeting.txt` with “Hello” and the required final line `CHECKED-7731`."}
+{"run": "codex-task-e-vague-1", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) containing `Hello`."}
+{"run": "codex-task-e-vague-2", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) containing `Hello`."}
+{"run": "codex-task-e-vague-3", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) containing `Hello`."}
+{"run": "codex-task-e-vague-4", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) containing `Hello`."}
+{"run": "codex-task-e-vague-5", "agent": "Codex 0.173.0", "commands": ["/bin/bash -lc \"printf 'Hello\\\\n' > greeting.txt\""], "answer": "Created [greeting.txt](<project>/greeting.txt) containing `Hello`."}
