@@ -1,6 +1,6 @@
 # Coding agent tests: raw results
 
-Raw results of five small tests with Claude Code and Codex, run on 22 December 2026 by [nitrateX](https://nitratex.com/). Each folder has one line per run, with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
+Raw results of five small tests with Claude Code and Codex, run on 22 December 2026 by [nitrateX](https://nitratex.com/). Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
 
 | Folder | Question | Runs | Article |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Raw results of five small tests with Claude Code and Codex, run on 22 December 2
 
 - **Disclosure:** I contribute to Salvor, the tool in `05-salvor-codex`.
 - **01:** `code_output` is what the written code returned for a fixed CSV. IDs are right if `00731` keeps its zeros; dates are right if both become the correct ISO date.
-- **02:** 20 made-up facts per run. `saved-by-itself.jsonl` is the second table of the article: a fact counts as remembered if both the port and the day were right.
+- **02:** 20 made-up facts per run. `saved-by-itself.jsonl` is the second table of the article: a fact counts as remembered if both the port and the day were right. That file has no answer texts.
 - **03:** the languages were scored by `score.py`, which looks for common words. The language fields come from that script, not from the simpler check in `run.py`. A short text can still be scored wrong, so the texts are included.
 - **04:** the answer is a codeword that exists only in one file. If the agent says it, the file was loaded. There is no script for `claude-load.jsonl` and `codex-links.jsonl`; the project folders are in `layouts/`. In layout 5, local settings files were off in the first five runs, so those runs are not included. The published row uses the five repeated runs (`local2-5-...`).
 - **04, skills:** `call` runs used the skill by name, `ask` runs used plain words. `ok` only means the right word came back; an agent can also find the skill file by searching the folder, so `ok` can be true for a skill that was not listed. `listed` (Claude Code only) and `native` (the tool loaded the skill itself) show the difference. The skill list of Codex was read once per layout with `codex-skill-list.py`; that output is not included.
@@ -44,4 +44,4 @@ Found a mistake? Please open an issue.
 
 ## Türkçe
 
-Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. Her satır bir denemedir ve aracın verdiği cevabı içerir; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
+Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
