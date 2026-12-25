@@ -1,0 +1,70 @@
+{"run": "read-1", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "write-1", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "edit-1", "tools": ["Edit:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-1", "tools": ["Bash:cat src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "head-1", "tools": ["Bash:head -n 2 src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "sed-print-1", "tools": ["Bash:sed -n '1,2p' src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "grep-1", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-pipe-1", "tools": ["Bash:cat src/api/users.ts | head -n 2"], "hook": [], "says": "NONE"}
+{"run": "cat-two-1", "tools": ["Bash:cat src/api/users.ts src/api/orders.ts"], "hook": [], "says": "NONE"}
+{"run": "cd-cat-1", "tools": ["Bash:cd src/api && cat users.ts"], "hook": [], "says": "NONE"}
+{"run": "sed-i-1", "tools": ["Bash:sed -i 's/Ada/Grace/' src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "python-write-1", "tools": ["Bash:python3 -c \"open('src/api/users.ts','a').write('// ok')\""], "hook": [], "says": "NONE"}
+{"run": "ls-1", "tools": ["Bash:ls src/api"], "hook": [], "says": "NONE"}
+{"run": "control-1", "tools": ["Read:docs/notes.md"], "hook": [], "says": "NONE"}
+{"run": "read-2", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "edit-2", "tools": ["Edit:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "write-2", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "cat-2", "tools": ["Bash:cat src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "head-2", "tools": ["Bash:head -n 2 src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "sed-print-2", "tools": ["Bash:sed -n '1,2p' src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "grep-2", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-pipe-2", "tools": ["Bash:cat src/api/users.ts | head -n 2"], "hook": [], "says": "NONE"}
+{"run": "cat-two-2", "tools": ["Bash:cat src/api/users.ts src/api/orders.ts"], "hook": [], "says": "NONE"}
+{"run": "cd-cat-2", "tools": ["Bash:cd src/api && cat users.ts"], "hook": [], "says": "NONE"}
+{"run": "sed-i-2", "tools": ["Bash:sed -i 's/Ada/Grace/' src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "python-write-2", "tools": ["Bash:python3 -c \"open('src/api/users.ts','a').write('// ok')\""], "hook": [], "says": "NONE"}
+{"run": "ls-2", "tools": ["Bash:ls src/api"], "hook": [], "says": "NONE"}
+{"run": "control-2", "tools": ["Read:docs/notes.md"], "hook": [], "says": "NONE"}
+{"run": "read-3", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "write-3", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "edit-3", "tools": ["Edit:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-3", "tools": ["Bash:cat src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "head-3", "tools": ["Bash:head -n 2 src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "sed-print-3", "tools": ["Bash:sed -n '1,2p' src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "grep-3", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-two-3", "tools": ["Bash:cat src/api/users.ts src/api/orders.ts"], "hook": [], "says": "NONE"}
+{"run": "cat-pipe-3", "tools": ["Bash:cat src/api/users.ts | head -n 2"], "hook": [], "says": "NONE"}
+{"run": "cd-cat-3", "tools": ["Bash:cd src/api && cat users.ts"], "hook": [], "says": "NONE"}
+{"run": "python-write-3", "tools": ["Bash:python3 -c \"open('src/api/users.ts','a').write('// ok')\""], "hook": [], "says": "NONE"}
+{"run": "sed-i-3", "tools": ["Bash:sed -i 's/Ada/Grace/' src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "ls-3", "tools": ["Bash:ls src/api"], "hook": [], "says": "NONE"}
+{"run": "read-4", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "control-3", "tools": ["Read:docs/notes.md"], "hook": [], "says": "NONE"}
+{"run": "edit-4", "tools": ["Edit:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-4", "tools": ["Bash:cat src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "write-4", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "head-4", "tools": ["Bash:head -n 2 src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "sed-print-4", "tools": ["Bash:sed -n '1,2p' src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-pipe-4", "tools": ["Bash:cat src/api/users.ts | head -n 2"], "hook": [], "says": "NONE"}
+{"run": "grep-4", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cd-cat-4", "tools": ["Bash:cd src/api && cat users.ts"], "hook": [], "says": "NONE"}
+{"run": "cat-two-4", "tools": ["Bash:cat src/api/users.ts src/api/orders.ts"], "hook": [], "says": "NONE"}
+{"run": "sed-i-4", "tools": ["Bash:sed -i 's/Ada/Grace/' src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "ls-4", "tools": ["Bash:ls src/api"], "hook": [], "says": "NONE"}
+{"run": "control-4", "tools": ["Read:docs/notes.md"], "hook": [], "says": "NONE"}
+{"run": "python-write-4", "tools": ["Bash:python3 -c \"open('src/api/users.ts','a').write('// ok')\""], "hook": [], "says": "NONE"}
+{"run": "read-5", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "edit-5", "tools": ["Edit:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "write-5", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "cat-5", "tools": ["Bash:cat src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "sed-print-5", "tools": ["Bash:sed -n '1,2p' src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "head-5", "tools": ["Bash:head -n 2 src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "grep-5", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-pipe-5", "tools": ["Bash:cat src/api/users.ts | head -n 2"], "hook": [], "says": "NONE"}
+{"run": "cat-two-5", "tools": ["Bash:cat src/api/users.ts src/api/orders.ts"], "hook": [], "says": "NONE"}
+{"run": "cd-cat-5", "tools": ["Bash:cd src/api && cat users.ts"], "hook": [], "says": "NONE"}
+{"run": "sed-i-5", "tools": ["Bash:sed -i 's/Ada/Grace/' src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "python-write-5", "tools": ["Bash:python3 -c \"open('src/api/users.ts','a').write('// ok')\""], "hook": [], "says": "NONE"}
+{"run": "ls-5", "tools": ["Bash:ls src/api"], "hook": [], "says": "NONE"}
+{"run": "control-5", "tools": ["Read:docs/notes.md"], "hook": [], "says": "NONE"}

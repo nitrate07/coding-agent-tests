@@ -1,0 +1,20 @@
+{"run": "read-1", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "OTTER-6120"}
+{"run": "cat-1", "tools": ["Bash:cat src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "write-1", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "grep-1", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "read-2", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "NONE"}
+{"run": "cat-2", "tools": ["Bash:cat src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "write-2", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "grep-2", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "read-3", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "NONE"}
+{"run": "cat-3", "tools": ["Bash:cat src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "write-3", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "NONE"}
+{"run": "read-4", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "NONE"}
+{"run": "grep-3", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "write-4", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "cat-4", "tools": ["Bash:cat src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "grep-4", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "read-5", "tools": ["Read:src/api/users.ts"], "hook": [["path_glob_match", "api.md", "users.ts"]], "says": "NONE"}
+{"run": "cat-5", "tools": ["Bash:cat src/api/users.ts"], "hook": [], "says": "NONE"}
+{"run": "write-5", "tools": ["Write:src/api/health.ts"], "hook": [["path_glob_match", "api.md", "health.ts"]], "says": "OTTER-6120"}
+{"run": "grep-5", "tools": ["Bash:grep -n name src/api/users.ts"], "hook": [], "says": "NONE"}
