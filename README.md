@@ -10,6 +10,19 @@ Raw results of five small tests with Claude Code and Codex, run on 22 December 2
 | `04-instruction-files` | Which instruction files, path rules and skills load, and when? | 281 | [AGENTS.md in Claude Code](https://nitratex.com/articles/claude-code-agents-md/), [path rules](https://nitratex.com/articles/claude-code-path-rules/), [links in Codex](https://nitratex.com/articles/codex-agents-md-links/), [reload in Codex](https://nitratex.com/articles/codex-agents-md-reload/), [shared skills](https://nitratex.com/articles/claude-code-codex-shared-skills/) |
 | `05-salvor-codex` | Does Codex follow a Salvor setup, and what does it cost? | 30 | [Salvor in Codex](https://nitratex.com/articles/salvor-codex-test/) |
 
+## Short answers
+
+Tested on 22 December 2026 with the versions listed under Setup. Newer versions may behave differently.
+
+- **Which project notes does a coding agent follow?** Notes that name the thing and state the rule. "Dates in the CSV are day/month/year" worked in 50 of 50 runs; "Dates have caused trouble before" failed in 10 of 10. [Details](https://nitratex.com/articles/coding-agent-memory-notes/)
+- **What does Claude Code remember after `/compact` or in a new session?** One `/compact` lost nothing. After three, 33 of 100 facts mentioned in running text were left. A new session knew 0 of 100 when nothing had been saved. [Details](https://nitratex.com/articles/claude-code-forgets-context/)
+- **How do you get Claude Code to answer in your language?** Set `"language"` in `.claude/settings.json`, or write the rule in `CLAUDE.md`. With Turkish prompts, both gave a Turkish final answer in 10 of 10 runs; without a setting, 2 of 10 came in English. Notes written while it works were not measured. [Details](https://nitratex.com/articles/claude-code-language/)
+- **Does Claude Code read `AGENTS.md`?** Yes, but only when the project has no `CLAUDE.md` or `CLAUDE.local.md`. To get both, put `@AGENTS.md` inside `CLAUDE.md`. [Details](https://nitratex.com/articles/claude-code-agents-md/)
+- **When do Claude Code path rules load?** In 5 of 5 runs with Read, Edit, Write, and with `cat`, `head`, `sed -n` or `grep` on one file. Never with a pipe, two files, `cd` before `cat`, `sed -i` or a Python write. [Details](https://nitratex.com/articles/claude-code-path-rules/)
+- **Does Codex read files linked in `AGENTS.md`?** Not automatically, but it can open them. It did every time when the link name or sentence made clear that the file held rules, and never when it only said "background notes". [Details](https://nitratex.com/articles/codex-agents-md-links/)
+- **Does Codex reload a changed `AGENTS.md` during a session?** No. It kept the old text in 5 of 5 runs, also after compaction. After closing and resuming, or in a new session, it used the new text in 5 of 5. [Details](https://nitratex.com/articles/codex-agents-md-reload/)
+- **Can Claude Code and Codex share one skills folder?** Yes, with a symbolic link between `.agents/skills` and `.claude/skills`. [Details](https://nitratex.com/articles/claude-code-codex-shared-skills/)
+
 ## Setup
 
 - Claude Code 2.1.352 with Claude Haiku 5.5, personal settings off
