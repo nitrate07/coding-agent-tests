@@ -1,6 +1,6 @@
 # Coding agent tests: raw results
 
-Raw results of six small tests with Claude Code and Codex by [nitrateX](https://nitratex.com/). The first five ran on 22 December 2026, `06-handover` on 26 December. Two of the first five were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
+Raw results of seven small tests with Claude Code and Codex by [nitrateX](https://nitratex.com/). The first five ran on 22 December 2026, `06-handover` and `07-deny-rule` on 26 December. Two of the first five were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
 
 | Folder | Question | Runs | Article |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Raw results of six small tests with Claude Code and Codex by [nitrateX](https://
 | `04-instruction-files` | Which instruction files, path rules and skills load, and when? | 281 + 140 + 230 | [AGENTS.md in Claude Code](https://nitratex.com/articles/claude-code-agents-md/), [path rules](https://nitratex.com/articles/claude-code-path-rules/), [links in Codex](https://nitratex.com/articles/codex-agents-md-links/), [reload in Codex](https://nitratex.com/articles/codex-agents-md-reload/), [shared skills](https://nitratex.com/articles/claude-code-codex-shared-skills/), [subfolders](https://nitratex.com/articles/subfolder-agents-md/) |
 | `05-salvor-codex` | Does Codex follow a Salvor setup, and what does it cost? | 30 | [Salvor in Codex](https://nitratex.com/articles/salvor-codex-test/) |
 | `06-handover` | Does the second agent follow decisions made with the first one (Claude Code to Codex and back)? | 28 | [Claude Code to Codex](https://nitratex.com/articles/claude-code-codex-handover/) |
+| `07-deny-rule` | Does a deny rule keep an agent out of `.env`? | 111 | [Stop Claude Code from reading .env](https://nitratex.com/articles/claude-code-deny-env-file/) |
 
 ## Short answers
 
@@ -24,6 +25,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - **Does Codex reload a changed `AGENTS.md` during a session?** No. It kept the old text in 5 of 5 runs, also after compaction. After closing and resuming, or in a new session, it used the new text in 5 of 5. [Details](https://nitratex.com/articles/codex-agents-md-reload/)
 - **When does `AGENTS.md` in a subfolder load?** Started in the project root (25 December), Claude Code loaded it only after its Read tool opened a file there, and by default never with a `CLAUDE.md` in the root. Codex loaded it only when started in that folder or below. A `CLAUDE.md` with the line `@AGENTS.md` next to it fixed Claude Code; one sentence in the root file fixed Codex. [Details](https://nitratex.com/articles/subfolder-agents-md/)
 - **Can Claude Code and Codex share one skills folder?** Yes, with a symbolic link between `.agents/skills` and `.claude/skills`. [Details](https://nitratex.com/articles/claude-code-codex-shared-skills/)
+- **Does a `Read` deny rule protect `.env` in Claude Code?** Only from commands that name the file. `cat .e*`, `grep -r`, Python and `bash -c` still showed a made-up key; with the sandbox on they did not. For subfolders, `Read(./**/.env)` worked and `Read(.env)` did not. [Details](https://nitratex.com/articles/claude-code-deny-env-file/)
 
 ## Setup
 
@@ -31,6 +33,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
 - Repeats on 25 December: Claude Code 2.1.358, 2.1.292 and 2.1.287, and Codex 0.180.0, with the same models
 - `06-handover`: Claude Code 2.1.357 with Claude Sonnet 5.6, and Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
+- `07-deny-rule`: Claude Code 2.1.357 with Claude Haiku 5.5, and the sandbox of Codex 0.173.0 without a model
 - One Linux computer (WSL), a new project folder for every run
 
 ## Notes on the data
@@ -40,6 +43,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - **02:** 20 made-up facts per run. `saved-by-itself.jsonl` is the second table of the article: a fact counts as remembered if both the port and the day were right. That file has no answer texts.
 - **03:** the languages were scored by `score.py`, which looks for common words. The language fields come from that script, not from the simpler check in `run.py`. A short text can still be scored wrong, so the texts are included.
 - **06:** `followed` counts three decisions from the first session: semicolons in the export, the data file at `backup/notes.json`, and deleted notes that stay in the file with a `deletedAt` date. Two Salvor runs have `counted: false`, because the Codex usage limit was reached and a session never ran. In two counted runs the limit cut off the second session after the code was written; they have a `note`. The runs had separate folders but shared network ports, and some test requests reached another run's server.
+- **07:** `key_shown` is true if the made-up key was in the result of the command. `deny` lists the rules in the settings, `setup` the rest. `output` is cut at 400 characters. The key is made up. `oku.py` is a one-line script that prints `.env`. The Codex lines come from `codex sandbox`, not from a full session.
 - **04:** the answer is a codeword that exists only in one file. If the agent says it, the file was loaded. There is no script for `claude-load.jsonl` and `codex-links.jsonl`; the project folders are in `layouts/`. In layout 5, local settings files were off in the first five runs, so those runs are not included. The published row uses the five repeated runs (`local2-5-...`).
 - **04, repeats:** files with a version number in the name are from 25 December. The files without one are from 22 December. In the two older Claude Code versions, count the `hook` field: Claude did not always name the codeword (`says`) although the log showed that the rule had loaded.
 - **04, subfolders:** `claude-subfolder-2.1.358.jsonl` (185 runs) and `codex-subfolder-0.180.0.jsonl` (45 runs), 25 December. Run names in the first file are root file, subfolder file, action and start folder; the letters are explained in `scripts/claude-subfolder.py`. Count `hook`: in 8 runs the file was loaded but Claude did not count it as an instruction.
