@@ -1,6 +1,6 @@
 # Coding agent tests: raw results
 
-Raw results of five small tests with Claude Code and Codex, run on 22 December 2026 by [nitrateX](https://nitratex.com/). Two of them were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
+Raw results of six small tests with Claude Code and Codex by [nitrateX](https://nitratex.com/). The first five ran on 22 December 2026, `06-handover` on 26 December. Two of the first five were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
 
 | Folder | Question | Runs | Article |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Raw results of five small tests with Claude Code and Codex, run on 22 December 2
 | `03-turkish-answers` | How do you get answers in Turkish, and what happens to the code? | 120 | [Answer language](https://nitratex.com/articles/claude-code-language/) |
 | `04-instruction-files` | Which instruction files, path rules and skills load, and when? | 281 + 140 + 230 | [AGENTS.md in Claude Code](https://nitratex.com/articles/claude-code-agents-md/), [path rules](https://nitratex.com/articles/claude-code-path-rules/), [links in Codex](https://nitratex.com/articles/codex-agents-md-links/), [reload in Codex](https://nitratex.com/articles/codex-agents-md-reload/), [shared skills](https://nitratex.com/articles/claude-code-codex-shared-skills/), [subfolders](https://nitratex.com/articles/subfolder-agents-md/) |
 | `05-salvor-codex` | Does Codex follow a Salvor setup, and what does it cost? | 30 | [Salvor in Codex](https://nitratex.com/articles/salvor-codex-test/) |
+| `06-handover` | Does the second agent follow decisions made with the first one (Claude Code to Codex and back)? | 28 | [Claude Code to Codex](https://nitratex.com/articles/claude-code-codex-handover/) |
 
 ## Short answers
 
@@ -29,20 +30,22 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - Claude Code 2.1.352 with Claude Haiku 5.5, personal settings off
 - Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
 - Repeats on 25 December: Claude Code 2.1.358, 2.1.292 and 2.1.287, and Codex 0.180.0, with the same models
+- `06-handover`: Claude Code 2.1.357 with Claude Sonnet 5.6, and Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
 - One Linux computer (WSL), a new project folder for every run
 
 ## Notes on the data
 
-- **Disclosure:** I contribute to Salvor, the tool in `05-salvor-codex`.
+- **Disclosure:** I contribute to Salvor, the tool in `05-salvor-codex` and `06-handover`.
 - **01:** `code_output` is what the written code returned for a fixed CSV. IDs are right if `00731` keeps its zeros; dates are right if both become the correct ISO date.
 - **02:** 20 made-up facts per run. `saved-by-itself.jsonl` is the second table of the article: a fact counts as remembered if both the port and the day were right. That file has no answer texts.
 - **03:** the languages were scored by `score.py`, which looks for common words. The language fields come from that script, not from the simpler check in `run.py`. A short text can still be scored wrong, so the texts are included.
+- **06:** `followed` counts three decisions from the first session: semicolons in the export, the data file at `backup/notes.json`, and deleted notes that stay in the file with a `deletedAt` date. Two Salvor runs have `counted: false`, because the Codex usage limit was reached and a session never ran. In two counted runs the limit cut off the second session after the code was written; they have a `note`. The runs had separate folders but shared network ports, and some test requests reached another run's server.
 - **04:** the answer is a codeword that exists only in one file. If the agent says it, the file was loaded. There is no script for `claude-load.jsonl` and `codex-links.jsonl`; the project folders are in `layouts/`. In layout 5, local settings files were off in the first five runs, so those runs are not included. The published row uses the five repeated runs (`local2-5-...`).
 - **04, repeats:** files with a version number in the name are from 25 December. The files without one are from 22 December. In the two older Claude Code versions, count the `hook` field: Claude did not always name the codeword (`says`) although the log showed that the rule had loaded.
 - **04, subfolders:** `claude-subfolder-2.1.358.jsonl` (185 runs) and `codex-subfolder-0.180.0.jsonl` (45 runs), 25 December. Run names in the first file are root file, subfolder file, action and start folder; the letters are explained in `scripts/claude-subfolder.py`. Count `hook`: in 8 runs the file was loaded but Claude did not count it as an instruction.
 - **04, skills:** `call` runs used the skill by name, `ask` runs used plain words. `ok` only means the right word came back; an agent can also find the skill file by searching the folder, so `ok` can be true for a skill that was not listed. `listed` (Claude Code only) and `native` (the tool loaded the skill itself) show the difference. The skill list of Codex was read once per layout with `codex-skill-list.py`; that output is not included.
 - **05:** `salvor-5` changed a saved lesson without approval; that is the 9/10 in the article. An early version of the check script wrongly marked the first run of each setup as failed, so every saved result was checked again with `probe.mts`, and those are the values here. Times and token counts are from the original runs.
-- Computer paths and session ids were removed. The scripts are the originals with their local folder names, so they need small changes to run elsewhere. The start projects of `05-salvor-codex` are not included.
+- Computer paths and session ids were removed. The scripts are the originals with their local folder names, so they need small changes to run elsewhere. The start projects of `05-salvor-codex` and `06-handover` are not included.
 
 ## Before you run the scripts
 
@@ -61,4 +64,4 @@ Found a mistake? Please open an issue.
 
 ## Türkçe
 
-Claude Code ve Codex ile 22 Aralık 2026'da yaptığım beş küçük testin ham sonuçları. İkisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` klasörü onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
+Claude Code ve Codex ile yaptığım altı küçük testin ham sonuçları; ilk beşi 22 Aralık, `06-handover` 26 Aralık 2026. İlk beşten ikisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` ve `06-handover` klasörleri onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
