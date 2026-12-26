@@ -49,7 +49,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 
 ## Before you run the scripts
 
-They are kept as they ran, as a record. Some start Claude Code or Codex with file and shell tools approved in advance and pass on your environment variables. The prompts are fixed and each run uses its own temporary folder, but that folder is not a sandbox. Run them in a container or a separate user account without secrets.
+They are kept as they ran, as a record. Some start Claude Code or Codex with file and shell tools approved in advance and pass on your environment variables. The prompts are fixed and each run uses its own temporary folder, but that folder is not a sandbox. The `bwrap` call in `06-handover` only hides the runs from each other; the agents can still reach the rest of the computer and the network. Run them in a container or a separate user account without secrets.
 
 ## Limits
 
