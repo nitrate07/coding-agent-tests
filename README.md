@@ -1,6 +1,6 @@
 # Coding agent tests: raw results
 
-Raw results of seven small tests with Claude Code and Codex by [nitrateX](https://nitratex.com/). The first five ran on 22 December 2026, `06-handover` and `07-deny-rule` on 26 December. Two of the first five were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
+Raw results of eight small tests with Claude Code and Codex by [nitrateX](https://nitratex.com/). The first five ran on 22 December 2026, `06-handover`, `07-deny-rule` and `08-codex-approvals` on 26 December. Two of the first five were repeated on newer versions on 25 December. Each folder has one line per run, in most files with the answer the agent gave, so you can count the results again yourself. A short Turkish note is at the end.
 
 | Folder | Question | Runs | Article |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Raw results of seven small tests with Claude Code and Codex by [nitrateX](https:
 | `05-salvor-codex` | Does Codex follow a Salvor setup, and what does it cost? | 30 | [Salvor in Codex](https://nitratex.com/articles/salvor-codex-test/) |
 | `06-handover` | Does the second agent follow decisions made with the first one (Claude Code to Codex and back)? | 28 | [Claude Code to Codex](https://nitratex.com/articles/claude-code-codex-handover/) |
 | `07-deny-rule` | Does a deny rule keep an agent out of `.env`? | 111 | [Stop Claude Code from reading .env](https://nitratex.com/articles/claude-code-deny-env-file/) |
+| `08-codex-approvals` | When does Codex ask for approval, and what stops it? | 718 | [Codex keeps asking for approval](https://nitratex.com/articles/codex-keeps-asking-approval/) |
 
 ## Short answers
 
@@ -26,6 +27,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - **When does `AGENTS.md` in a subfolder load?** Started in the project root (25 December), Claude Code loaded it only after its Read tool opened a file there, and by default never with a `CLAUDE.md` in the root. Codex loaded it only when started in that folder or below. A `CLAUDE.md` with the line `@AGENTS.md` next to it fixed Claude Code; one sentence in the root file fixed Codex. [Details](https://nitratex.com/articles/subfolder-agents-md/)
 - **Can Claude Code and Codex share one skills folder?** Yes, with a symbolic link between `.agents/skills` and `.claude/skills`. [Details](https://nitratex.com/articles/claude-code-codex-shared-skills/)
 - **Does a `Read` deny rule protect `.env` in Claude Code?** Only from commands that name the file. `cat .e*`, `grep -r`, Python and `bash -c` still showed a made-up key; with the sandbox on they did not. For subfolders, `Read(./**/.env)` worked and `Read(.env)` did not. [Details](https://nitratex.com/articles/claude-code-deny-env-file/)
+- **How do you stop Codex from asking for approval all the time?** `workspace-write` with `on-request`, plus short allow rules for commands you trust. `never` stops the questions, but Codex then refuses what it would have asked about. A saved approval can hold the whole command, so a different file name asks again. [Details](https://nitratex.com/articles/codex-keeps-asking-approval/)
 
 ## Setup
 
@@ -34,6 +36,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - Repeats on 25 December: Claude Code 2.1.358, 2.1.292 and 2.1.287, and Codex 0.180.0, with the same models
 - `06-handover`: Claude Code 2.1.357 with Claude Sonnet 5.6, and Codex 0.173.0 with GPT-6.1 Sol at low reasoning effort
 - `07-deny-rule`: Claude Code 2.1.357 with Claude Haiku 5.5, and the sandbox of Codex 0.173.0 without a model
+- `08-codex-approvals`: Codex 0.173.0 and 0.180.0 with a small local program in place of the model
 - One Linux computer (WSL), a new project folder for every run
 
 ## Notes on the data
@@ -49,6 +52,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - **04, subfolders:** `claude-subfolder-2.1.358.jsonl` (185 runs) and `codex-subfolder-0.180.0.jsonl` (45 runs), 25 December. Run names in the first file are root file, subfolder file, action and start folder; the letters are explained in `scripts/claude-subfolder.py`. Count `hook`: in 8 runs the file was loaded but Claude did not count it as an instruction.
 - **04, skills:** `call` runs used the skill by name, `ask` runs used plain words. `ok` only means the right word came back; an agent can also find the skill file by searching the folder, so `ok` can be true for a skill that was not listed. `listed` (Claude Code only) and `native` (the tool loaded the skill itself) show the difference. The skill list of Codex was read once per layout with `codex-skill-list.py`; that output is not included.
 - **05:** `salvor-5` changed a saved lesson without approval; that is the 9/10 in the article. An early version of the check script wrongly marked the first run of each setup as failed, so every saved result was checked again with `probe.mts`, and those are the values here. Times and token counts are from the original runs.
+- **08:** `harness.py` starts the real Codex app server and plays the model: it sends one fixed command. `asked` counts approval requests; the test answered no, except in the tests called `save`. `files_outside` lists files created outside the project. An empty `status` with an error in `result` means that the command failed or was refused. Names with `escalated` are runs in which the agent asked to leave the sandbox. In 0.173.0 a failed command could also have an empty `status`, so read `result` as well. `execpolicy.txt` is the output of `codex execpolicy check` with the two `.rules` files. Left out: first runs with a mistake in the test setup, one test whose name did not fit what it did (replaced by `article git rules`), and two runs that did not start.
 - Computer paths and session ids were removed. The scripts are the originals with their local folder names, so they need small changes to run elsewhere. The start projects of `05-salvor-codex` and `06-handover` are not included.
 
 ## Before you run the scripts
@@ -68,4 +72,4 @@ Found a mistake? Please open an issue.
 
 ## Türkçe
 
-Claude Code ve Codex ile yaptığım yedi küçük testin ham sonuçları; ilk beşi 22 Aralık, `06-handover` ve `07-deny-rule` 26 Aralık 2026. İlk beşten ikisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` ve `06-handover` klasörleri onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
+Claude Code ve Codex ile yaptığım sekiz küçük testin ham sonuçları; ilk beşi 22 Aralık, `06-handover`, `07-deny-rule` ve `08-codex-approvals` 26 Aralık 2026. İlk beşten ikisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` ve `06-handover` klasörleri onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.

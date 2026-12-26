@@ -1,0 +1,12 @@
+0.173.0 | git push origin main | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","push"],"decision":"prompt"}}],"decision":"prompt"}
+0.173.0 | git add -A | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","add"],"decision":"allow"}}],"decision":"allow"}
+0.173.0 | git status | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","status"],"decision":"allow"}}],"decision":"allow"}
+0.173.0 | git -C folder status | {"matchedRules":[]}
+0.173.0 | npm test | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["npm","test"],"decision":"allow"}}],"decision":"allow"}
+0.173.0 | npm run test | {"matchedRules":[]}
+0.180.0 | git push origin main | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","push"],"decision":"prompt"}}],"decision":"prompt"}
+0.180.0 | git add -A | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","add"],"decision":"allow"}}],"decision":"allow"}
+0.180.0 | git status | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["git","status"],"decision":"allow"}}],"decision":"allow"}
+0.180.0 | git -C folder status | {"matchedRules":[]}
+0.180.0 | npm test | {"matchedRules":[{"prefixRuleMatch":{"matchedPrefix":["npm","test"],"decision":"allow"}}],"decision":"allow"}
+0.180.0 | npm run test | {"matchedRules":[]}
