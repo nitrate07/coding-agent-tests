@@ -57,7 +57,7 @@ They are kept as they ran, as a record. Some start Claude Code or Codex with fil
 
 ## Limits
 
-Small projects, short sessions, one computer, one model per tool, 3 to 10 runs per setup. 10/10 here does not mean always. Newer versions may behave differently.
+Small projects, short sessions, one computer, one model per tool, mostly 3 to 10 runs per setup (some rows in `07-deny-rule` ran once). 10/10 here does not mean always. Newer versions may behave differently.
 
 Found a mistake? Please open an issue.
 
@@ -68,4 +68,4 @@ Found a mistake? Please open an issue.
 
 ## Türkçe
 
-Claude Code ve Codex ile yaptığım altı küçük testin ham sonuçları; ilk beşi 22 Aralık, `06-handover` 26 Aralık 2026. İlk beşten ikisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` ve `06-handover` klasörleri onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
+Claude Code ve Codex ile yaptığım yedi küçük testin ham sonuçları; ilk beşi 22 Aralık, `06-handover` ve `07-deny-rule` 26 Aralık 2026. İlk beşten ikisini 25 Aralık'ta yeni sürümlerle tekrarladım. Her satır bir denemedir ve çoğunda aracın verdiği cevap da vardır; sonuçları kendin yeniden sayabilirsin. Türkçe yazılar [nitratex.com/tr](https://nitratex.com/tr/) adresinde. Salvor'a katkı veriyorum; `05-salvor-codex` ve `06-handover` klasörleri onunla ilgili. Verileri kaynak göstererek kullanabilirsin (CC BY 4.0); kodlar MIT lisanslı.
