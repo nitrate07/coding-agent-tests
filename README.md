@@ -16,7 +16,7 @@ Raw results of nine small tests with Claude Code and Codex by [nitrateX](https:/
 
 ## Short answers
 
-Tested on 22 December 2026 with the versions listed under Setup. Path rules and the reload test were repeated on 25 December with Claude Code 2.1.358 and Codex 0.180.0, with the same results. Newer versions may behave differently.
+Tested between 22 and 26 December 2026 with the versions listed under Setup. Path rules and the reload test were repeated on 25 December with Claude Code 2.1.358 and Codex 0.180.0, with the same results. Newer versions may behave differently.
 
 - **Which project notes does a coding agent follow?** Notes that name the thing and state the rule. "Dates in the CSV are day/month/year" worked in 50 of 50 runs; "Dates have caused trouble before" failed in 10 of 10. [Details](https://nitratex.com/articles/coding-agent-memory-notes/)
 - **What does Claude Code remember after `/compact` or in a new session?** One `/compact` lost nothing. After three, 33 of 100 facts mentioned in running text were left. A new session knew 0 of 100 when nothing had been saved. [Details](https://nitratex.com/articles/claude-code-forgets-context/)
@@ -27,7 +27,7 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 - **Does Codex reload a changed `AGENTS.md` during a session?** No. It kept the old text in 5 of 5 runs, also after compaction. After closing and resuming, or in a new session, it used the new text in 5 of 5. [Details](https://nitratex.com/articles/codex-agents-md-reload/)
 - **When does `AGENTS.md` in a subfolder load?** Started in the project root (25 December), Claude Code loaded it only after its Read tool opened a file there, and by default never with a `CLAUDE.md` in the root. Codex loaded it only when started in that folder or below. A `CLAUDE.md` with the line `@AGENTS.md` next to it fixed Claude Code; one sentence in the root file fixed Codex. [Details](https://nitratex.com/articles/subfolder-agents-md/)
 - **Can Claude Code and Codex share one skills folder?** Yes, with a symbolic link between `.agents/skills` and `.claude/skills`. [Details](https://nitratex.com/articles/claude-code-codex-shared-skills/)
-- **Does a `Read` deny rule protect `.env` in Claude Code?** Only from commands that name the file. `cat .e*`, `grep -r`, Python and `bash -c` still showed a made-up key; with the sandbox on they did not. For subfolders, `Read(./**/.env)` worked and `Read(.env)` did not. [Details](https://nitratex.com/articles/claude-code-deny-env-file/)
+- **Does a `Read` deny rule protect `.env` in Claude Code?** Only from commands that name the file. `cat .e*`, `grep -r`, Python and `bash -c` still showed a made-up key; with the sandbox on they did not. For a file in a subfolder, `Read(.env)` stopped a plain `cat alt/.env` but not `cat alt/.e*`, even with the sandbox on; `Read(./**/.env)` stopped the wildcard too. [Details](https://nitratex.com/articles/claude-code-deny-env-file/)
 - **How do you stop Codex from asking for approval all the time?** `workspace-write` with `on-request`, plus short allow rules for commands you trust. `never` stops the questions, but Codex then refuses what it would have asked about. A saved approval can hold the whole command, so a different file name asks again. [Details](https://nitratex.com/articles/codex-keeps-asking-approval/)
 - **Why does Claude Code ask again although the command is allowed?** The command differs from the rule. With `Bash(npm *)` allowed, `npm test > log.txt`, `MYVAR=1 npm test`, `$(...)` and loops still asked. An `Edit(./**)` rule fixed the redirect. `cd` before `git` asked with every narrow rule. [Details](https://nitratex.com/articles/claude-code-keeps-asking-permission/)
 
@@ -63,9 +63,11 @@ Tested on 22 December 2026 with the versions listed under Setup. Path rules and 
 
 They are kept as they ran, as a record. Some start Claude Code or Codex with file and shell tools approved in advance and pass on your environment variables. The prompts are fixed and each run uses its own temporary folder, but that folder is not a sandbox. The `bwrap` call in `06-handover` only hides the runs from each other; the agents can still reach the rest of the computer and the network. Run them in a container or a separate user account without secrets.
 
+To run `08` or `09`, go into the folder and give the result file as the first argument, for example `python3 settings.py out.jsonl` or `python3 matrix.py out.jsonl`. Set `CODEX_BIN` or `CLAUDE_BIN` to the program you want to test; without `CLAUDE_BIN`, `09` uses the `claude` on your path.
+
 ## Limits
 
-Small projects, short sessions, one computer, one model per tool, mostly 3 to 10 runs per setup (some rows in `07-deny-rule` ran once). 10/10 here does not mean always. Newer versions may behave differently.
+Small projects, short sessions, one computer, one model per tool in most folders (Claude Sonnet in `06-handover`, Haiku in the other Claude Code tests, no model in `08` and `09`), mostly 3 to 10 runs per setup (some rows in `07-deny-rule` ran once). 10/10 here does not mean always. Newer versions may behave differently.
 
 Found a mistake? Please open an issue.
 
