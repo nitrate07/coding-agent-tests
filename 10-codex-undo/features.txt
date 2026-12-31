@@ -1,0 +1,4 @@
+codex-cli 0.173.0
+undo                                     removed            false
+codex-cli 0.180.0
+undo                                     removed            false

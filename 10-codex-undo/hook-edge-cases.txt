@@ -1,0 +1,5 @@
+folder without Git: exit 0
+repository without a commit: exit 0, snapshots 0
+unreadable file: exit 1, snapshots 0
+normal: exit 0, snapshots 1
+after git push, snapshots in the remote: 0

@@ -1,0 +1,6 @@
+one file: a=a b=B new=new
+new file: a=A new exists: no mine=mine
+Already up to date.
+a b mine new
+m
+stash@{0}: WIP on master: 2d13729 s
