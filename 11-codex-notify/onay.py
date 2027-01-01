@@ -13,5 +13,5 @@ def one(v):
     t.key('go now'); time.sleep(1); t.key('\r'); time.sleep(.5); t.key('\x1b[O')
     r['asked']=t.until(lambda:b'x-test' in t.buf[k:] and b'Yes' in t.buf[k:],20); r['model_requests']=m.n; r['screen']='' if r['asked'] else re.sub(r'\x1b\[[0-9;?]*[A-Za-z]',' ',t.buf[k:].decode(errors='ignore'))[-600:]; time.sleep(3); r['bell_waiting']=count(t.buf[k:])['bell']; r['sent_waiting']=list(hit)
     t.key('y'); time.sleep(4); r['sent_end']=list(hit); r['bell_end']=count(t.buf[k:])['bell']; t.close(); s.shutdown(); clean(b,m); return r
-with ThreadPoolExecutor(4) as e,open('onay2.jsonl','w') as f:
+with ThreadPoolExecutor(4) as e,open('onay3.jsonl','w') as f:
     for r in e.map(one,list(BINS)*6): f.write(json.dumps(r)+'\n'); print(r)

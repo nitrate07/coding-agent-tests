@@ -7,8 +7,11 @@ if len(sys.argv) > 1:
 else:
     event = json.load(sys.stdin)
     name = event["hook_event_name"]
-    if name == "PostModelRequest" and event["status"] != "failed":
-        sys.exit()  # this hook runs after every model request; only failures matter
+    if name == "PostModelRequest":  # runs after every model request
+        last = pathlib.Path.home() / ".codex/alert-last"
+        if event["status"] != "failed" or (last.exists() and last.read_text() == event["turn_id"]):
+            sys.exit()  # no error, or already reported in this turn
+        last.write_text(event["turn_id"])
     text = {"PermissionRequest": "Codex is waiting for your OK",
             "PostModelRequest": "Codex got an error from the model"}.get(name, "Codex finished its turn")
     text += ": " + pathlib.Path(event["cwd"]).name

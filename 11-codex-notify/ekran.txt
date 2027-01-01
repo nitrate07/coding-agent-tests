@@ -1,0 +1,130 @@
+=== 0.173.0, start screen
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/tmp" (codex_home: AbsolutePathBuf("BASE/home"))
+[?1007$p
+>_ OpenAI Codex (v0.173.0)
+loading
+› Ask Codex to do anything
+? for shortcuts
+[0 q
+BASE/ws
+Hooks
+eed review
+2 hooks are new or changed.
+Hooks can run outside the sandbox after you trust them.
+› 1. Review hooks
+2.
+Trust
+all
+and
+continue
+3.
+Continue
+without
+trusting
+(hooks
+won't
+run)
+enter confirm · esc skip
+
+
+=== 0.180.0, start screen
+WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "BASE/home" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+[?1007$p
+>_ OpenAI Codex (v0.180.0)
+loading
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts
+BASE/ws
+Hooks
+eed review
+2 hooks are new or changed.
+Hooks can run outside the sandbox after you trust them.
+› 1. Review hooks
+2.
+Trust
+all
+and
+continue
+3.
+Continue
+without
+trusting
+(hooks
+won't
+run)
+enter confirm · esc skip
+
+
+=== 0.173.0, /hooks
+
+› /hooks  view and manage lifecycle hooks
+/hooks
+Ask Codex to do anything
+←
+for
+agents
+·
+?
+for
+shortcuts
+⚠
+2 warnings
+·
+f2
+to
+view
+Hooks
+Lifecycle hooks from config and enabled plugins.
+⚠ 2 hooks need review before they can run.
+Event
+Installed
+Active
+Review      Description
+↑
+PreCompact
+0           0           0           Before context compaction
+PostCompact
+0           0           0           After context compaction
+SessionStart
+0           0           0           When a new session starts
+SessionEnd
+0           0           0           Right before a session ends
+UserPromptSubmit
+0           0           0           When the user submits a prompt
+SubagentStart
+0           0           0           When a subagent is created
+SubagentStop          0           0           0           Right before a subagent ends its turn
+› Stop                  1           0           1           Right before Codex ends its turn
+↓
+t trust all · enter review · esc close                                                                      
+
+=== 0.180.0, /hooks
+
+› /hooks  view and manage lifecycle hooks
+/hooks
+Hooks
+Lifecycle hooks from config and enabled plugins.
+⚠ 2 hooks need review before they can run.
+Event
+Installed
+Active
+Review
+Description
+↑
+PreCompact
+0           0           0           Before context compaction
+PostCompact
+0           0           0           After context compaction
+SessionStart
+0           0           0           When a new session starts
+SessionEnd
+0           0           0           Right before a session ends
+UserPromptSubmit      0           0           0           When the user submits a prompt
+SubagentStart         0           0           0           When a subagent is created
+SubagentStop
+0           0           0           Right before a subagent ends its turn
+› Stop                  1           0           1           Right before Codex ends its turn
+↓
+t trust all · enter review · esc close                                                                      
