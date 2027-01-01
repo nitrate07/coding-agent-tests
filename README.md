@@ -16,7 +16,7 @@ Raw results of thirteen small tests with Claude Code and Codex by [nitrateX](htt
 | `10-codex-undo` | What comes back after Codex changed or deleted a file? | 150 | [Undo Codex changes](https://nitratex.com/articles/undo-codex-changes/) |
 | `11-codex-notify` | When does Codex tell you that it is done or waiting, and when does it stay silent? | 252 | In preparation |
 | `12-codex-on-a-server` | Does Codex go on when the connection drops, and which keys can its commands read? | 138 | In preparation |
-| `13-codex-sessions` | What happens when several Codex sessions work in one project? | 132 | In preparation |
+| `13-codex-sessions` | What happens when several Codex sessions work in one project? | 138 | In preparation |
 
 ## Short answers
 
