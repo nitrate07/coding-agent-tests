@@ -1,0 +1,7 @@
+$ busctl get-property org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager KillUserProcesses
+b false
+$ loginctl show-user -p Linger
+Linger=no
+PRETTY_NAME="Ubuntu 26.04 LTS"
+systemd 259 (259.5-0ubuntu3.4)
+tmux 3.6

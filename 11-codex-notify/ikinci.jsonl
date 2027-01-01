@@ -1,0 +1,12 @@
+{"codex": "0.173.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.180.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.173.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}
+{"codex": "0.180.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}
+{"codex": "0.173.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.180.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.173.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}
+{"codex": "0.180.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}
+{"codex": "0.173.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.180.0", "test": "second message", "done_1": true, "notify_total_after_1": 2, "done_2": true, "notify_total_after_2": 3}
+{"codex": "0.173.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}
+{"codex": "0.180.0", "test": "trust all on the start screen", "asked": false, "done": true, "hooks_terminal": ["Stop"], "hooks_after_exec": ["Stop", "Stop"]}

@@ -1,0 +1,24 @@
+{"codex": "0.173.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.180.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.173.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.180.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.173.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.180.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.173.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}
+{"codex": "0.180.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}
+{"codex": "0.173.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.180.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.173.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.180.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.173.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.180.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.173.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}
+{"codex": "0.180.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}
+{"codex": "0.173.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.180.0", "case": "resume", "main folder, only a worktree session exists": [0, ["THIRD"], false, ["session id: SESSION_ID"]], "inside the worktree": [0, ["FIRST"], true], "main folder, --all": [0, ["FIRST"], true], "remove_with_uncommitted_changes": 128, "commit_in_worktree": [0, 0], "merge": 0, "change_in_main": true, "remove": 0}
+{"codex": "0.173.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.180.0", "case": "two sessions in one folder", "ids": true, "last": [0, ["SECOND"]], "by_id_of_first": [0, ["FIRST"]]}
+{"codex": "0.173.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.180.0", "case": ".worktreeinclude with --worktree", "exit": 0, "env_copied": false}
+{"codex": "0.173.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}
+{"codex": "0.180.0", "case": "codex --worktree window", "ready": true, "done": true, "ran_in_worktree": true, "main_untouched": true}

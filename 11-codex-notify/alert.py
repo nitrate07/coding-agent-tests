@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# Sends one Telegram message. Text comes from the command line, or from the hook event.
+import json, pathlib, sys, urllib.parse, urllib.request
+
+if len(sys.argv) > 1:
+    text = " ".join(sys.argv[1:])
+else:
+    event = json.load(sys.stdin)
+    waiting = event["hook_event_name"] == "PermissionRequest"
+    text = "Codex is waiting for your OK" if waiting else "Codex finished its turn"
+    text += ": " + pathlib.Path(event["cwd"]).name
+
+token, chat = (pathlib.Path.home() / ".codex/telegram").read_text().split()
+data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+try:
+    urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=10)
+except OSError as error:
+    print(error, file=sys.stderr)
