@@ -7,7 +7,7 @@ if len(sys.argv) > 1:
 else:
     event = json.load(sys.stdin)
     name = event["hook_event_name"]
-    if name == "PostModelRequest":  # runs after every model request
+    if name == "PostModelRequest":  # may run several times per turn
         last = pathlib.Path.home() / ".codex/alert-last"
         if event["status"] != "failed" or (last.exists() and last.read_text() == event["turn_id"]):
             sys.exit()  # no error, or already reported in this turn
