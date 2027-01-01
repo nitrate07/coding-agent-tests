@@ -6,8 +6,11 @@ if len(sys.argv) > 1:
     text = " ".join(sys.argv[1:])
 else:
     event = json.load(sys.stdin)
-    waiting = event["hook_event_name"] == "PermissionRequest"
-    text = "Codex is waiting for your OK" if waiting else "Codex finished its turn"
+    name = event["hook_event_name"]
+    if name == "PostModelRequest" and event["status"] != "failed":
+        sys.exit()  # this hook runs after every model request; only failures matter
+    text = {"PermissionRequest": "Codex is waiting for your OK",
+            "PostModelRequest": "Codex got an error from the model"}.get(name, "Codex finished its turn")
     text += ": " + pathlib.Path(event["cwd"]).name
 
 token, chat = (pathlib.Path.home() / ".codex/telegram").read_text().split()

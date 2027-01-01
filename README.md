@@ -14,8 +14,8 @@ Raw results of thirteen small tests with Claude Code and Codex by [nitrateX](htt
 | `08-codex-approvals` | When does Codex ask for approval, and what stops it? | 718 | [Codex keeps asking for approval](https://nitratex.com/articles/codex-keeps-asking-approval/) |
 | `09-claude-permissions` | Why does Claude Code ask again although the command is allowed? | 834 | [Claude Code keeps asking for permission](https://nitratex.com/articles/claude-code-keeps-asking-permission/) |
 | `10-codex-undo` | What comes back after Codex changed or deleted a file? | 150 | [Undo Codex changes](https://nitratex.com/articles/undo-codex-changes/) |
-| `11-codex-notify` | When does Codex tell you that it is done or waiting, and when does it stay silent? | 252 | In preparation |
-| `12-codex-on-a-server` | Does Codex go on when the connection drops, and which keys can its commands read? | 138 | In preparation |
+| `11-codex-notify` | When does Codex tell you that it is done or waiting, and when does it stay silent? | 318 | In preparation |
+| `12-codex-on-a-server` | Does Codex go on when the connection drops, and which keys can its commands read? | 150 | In preparation |
 | `13-codex-sessions` | What happens when several Codex sessions work in one project? | 138 | In preparation |
 
 ## Short answers
@@ -35,7 +35,7 @@ Tested between 22 December 2026 and 1 January 2027 with the versions listed unde
 - **How do you stop Codex from asking for approval all the time?** `workspace-write` with `on-request`, plus short allow rules for commands you trust. `never` stops the questions, but Codex then refuses what it would have asked about. A saved approval can hold the whole command, so a different file name asks again. [Details](https://nitratex.com/articles/codex-keeps-asking-approval/)
 - **Why does Claude Code ask again although the command is allowed?** The command differs from the rule. With `Bash(npm *)` allowed, `npm test > log.txt`, `MYVAR=1 npm test`, `$(...)` and loops still asked. An `Edit(./**)` rule fixed the redirect. `cd` before `git` asked with every narrow rule. [Details](https://nitratex.com/articles/claude-code-keeps-asking-permission/)
 - **How do you undo what Codex changed?** Commit first, then `git stash push -u`. Rewinding the conversation left the files changed in every run. A deleted file that was never committed and an ignored `.env` did not come back from the stash. [Details](https://nitratex.com/articles/undo-codex-changes/)
-- **How do you get a notification when Codex finishes?** With two hooks: `Stop` when it is done, `PermissionRequest` when it waits for your approval. Each ran once per event. The older `notify` setting ran twice for the first message of a terminal session and never for an approval. Neither ran when the model returned an error.
+- **How do you get a notification when Codex finishes?** With two hooks: `Stop` when it is done, `PermissionRequest` when it waits for your approval. Each ran once per event. The older `notify` setting ran twice for the first message of a terminal session and never for an approval. Neither ran when the model returned an error; a third hook, `PostModelRequest`, reported that with the status `failed`.
 - **Does Codex keep working when the SSH connection drops?** Not if you start it directly: plain `codex exec` stopped. Inside `tmux` or with `systemd-run` it finished.
 - **Can several Codex sessions share one folder?** When one session rewrote the whole file with a shell command, the work of the other was gone without a warning. Give each session its own folder (worktree).
 
